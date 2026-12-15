@@ -1,0 +1,13 @@
+[
+  {
+    "prompt": "Rain ripples across a lake at dawn. Locked-off wide shot.",
+    "output": "lake-wide.mp4",
+    "seed": 42
+  },
+  {
+    "prompt": "A slow dolly past reeds in a quiet lake during light rain.",
+    "output": "lake-dolly.mp4",
+    "seed": 43,
+    "frames": 97
+  }
+]

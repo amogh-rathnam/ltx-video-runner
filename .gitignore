@@ -4,3 +4,5 @@ models/
 *.safetensors
 *.mp4
 .DS_Store
+*.render.json
+.ltx-render-*/

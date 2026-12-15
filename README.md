@@ -1,6 +1,8 @@
 # LTX Video Runner
 
-A command-line wrapper for running the LTX-2.3 distilled pipeline with reproducible settings. It supports text prompts and optional image conditioning, validates local inputs, and asks the upstream pipeline to encode an MP4 with video and audio.
+[![Checks](https://github.com/amogh-rathnam/ltx-video-runner/actions/workflows/ci.yml/badge.svg)](https://github.com/amogh-rathnam/ltx-video-runner/actions/workflows/ci.yml)
+
+A job runner for the LTX-2.3 distilled video pipeline. It compiles single jobs or repeatable batches, records the model and render settings, and verifies previous output before resuming a batch.
 
 ## Preview a job
 
@@ -25,3 +27,19 @@ python3 generate_video.py --prompt "Clouds drift over a quiet mountain lake" \
 ```
 
 Use `--help` for size, frame count, frame rate, and seed. The wrapper and command generation can be checked without model weights. Full rendering requires the upstream runtime, compatible weights, and a supported GPU.
+
+
+## Run a batch
+
+```sh
+python3 generate_video.py --batch examples/batch.json --dry-run
+python3 generate_video.py --batch examples/batch.json --resume
+```
+
+Specify a prompt and output for each job. The manifest resolves output and image paths relative to its own directory. The runner renders to a temporary file, then publishes the MP4 after the upstream process succeeds. Its accompanying `.render.json` records rendering parameters, local model file signatures, and output SHA-256. Resume checks the manifest and file digest before skipping a job.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+The tests simulate the upstream process and exercise batch validation, failed renders, and resume behavior.
